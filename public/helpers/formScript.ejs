@@ -255,7 +255,9 @@
       if (!jsonGenerated) {
         e.preventDefault();
         alert("Please generate the JSON file before generating the PDF.");
+        return;
       }
+
       const data = await prepareFormData(form);
 
       console.log('Final Data Before Sending:', JSON.stringify(data, null, 2));
@@ -703,6 +705,9 @@
     const summarySections = document.querySelectorAll(".summary-section");
 
     summarySections.forEach((section) => {
+      const isEnabled = section.dataset.enabled === "true";
+      if (!isEnabled) return;
+
       const summaryName = section.querySelector("input.section-title")?.value.trim(); // ✅ Get section name
       if (!summaryName) return; // Skip if empty
 
@@ -711,6 +716,8 @@
 
       // ✅ Find all input & textarea fields that are not disabled
       section.querySelectorAll(".summary-input, .summary-textarea").forEach((field) => {
+        if (field.disabled) return;
+
         if (field.tagName === "TEXTAREA" && field.value.trim()) {
           textValue = field.value.trim(); // Store textarea content as string
         } else if (field.tagName === "INPUT" && field.value.trim()) {
@@ -718,7 +725,7 @@
         }
       });
 
-      if (!data.summary) data.summary = {}; // ✅ Ensure summary object exists
+      //if (!data.summary) data.summary = {}; // ✅ Ensure summary object exists
 
       // ✅ Store textarea as string & inputs as array
       if (textValue) {
