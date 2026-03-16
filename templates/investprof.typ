@@ -42,11 +42,15 @@
 #context {
   let total = ()
   
-  for (k,v) in invest-state.get() {
-    if v.at("price", default: 0) != 0 {
-      let clean = v.at("price").trim()
+  for v in invest-state.get() {
+    let price = v.at("price", default: 0)
+
+    //if v.at("price", default: 0) != 0 {
+    if price != 0 {
+      let clean = if type(price) == str { price.trim() } else { str(price) }
       total.push(decimal(clean))
     }
+    //}
   }
 
   //line(length: 100%)
@@ -61,16 +65,20 @@
     table.header([*Section / Items*],[*Price*],),
     table.hline(),
     // Iterate over sections and render dynamically
-    ..for (section, data) in invest-state.get() {
+    ..for data in invest-state.get() {
+      let section = data.at("title", default: "")
       ([*#section*
-      #for item in data.at("items") {
+      #for item in data.at("items", default: ()) {
         text(size: 12pt)[#list(indent: 1em, eval(item, mode: "markup"))]
       }], table.hline(),
       if (lumpSumBool.get()) {
         []
       } else {
-        if data.at("price", default: 0) != 0 {
-          let clean = data.at("price").trim()
+        let price = data.at("price", default: 0)
+        ``
+        if price != 0 {
+          //let clean = data.at("price").trim()
+          let clean = if type(price) == str { price.trim() } else { str(price) }
           [#format_dollars(decimal(clean))]
         } else {
           []

@@ -13,18 +13,20 @@
 #v(1fr)
 
 #context {
-  for (name, items) in summary-state.get() {
-      text(size: 18pt)[*#name*]
-      v(1em)
-      if type(items) == array {
-          for item in items {
-              list(indent: 1em, eval(item, mode: "markup"))
-          }
-      } else {
-          h(1.5em)
-          eval(items, mode: "markup")
-          v(1em)
+  for data in summary-state.get() {
+    let name = data.heading
+
+    text(size: 18pt)[*#name*]
+    v(0.15em)
+    if data.mode == "items" {
+      for item in data.items {
+        list(indent: 1em, eval(item, mode: "markup"))
       }
+    } else {
+      h(1.5em)
+      eval(data.paragraph, mode: "markup")
+      v(1em)
+    }
   }
 }
 #v(1fr)

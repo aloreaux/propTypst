@@ -4,10 +4,12 @@
 
 #set align(horizon)
 #context {
-  for (room, data) in equip-state.get() {
+  //for (room, data) in equip-state.get().groups {
+  for data in equip-state.get() {
     if data.newPage == true {
       pagebreak()
     }
+    let room = data.name
     text(size: 18pt)[*#room*]
     linebreak()
     for item in data.items {
